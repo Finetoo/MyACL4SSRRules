@@ -101,7 +101,7 @@ var __mihomoBettbox = (function(exports) {
 	/** 强制走代理的域名（精确匹配；完整版出口为 main 组，极简版为「全部」组） */
 	var FORCE_PROXY_DOMAINS = [];
 	/** 需要从订阅中剔除的节点名过滤器（正则） */
-	var CUSTOM_FILTER = /示例占位符1|示例占位符2|示例占位符3/i;
+	var CUSTOM_FILTER = /Traffic|Expire|示例占位符2|示例占位符3/i;
 	//#endregion
 	//#region src/settings.ts
 	/**
@@ -709,7 +709,7 @@ var __mihomoBettbox = (function(exports) {
 		},
 		{
 			name: "US",
-			filter: "(?i)(?:美国|纽约|旧金山|洛杉矶|西雅图|芝加哥|US|USA|NEW YORK|SAN FRANCISCO|LOS ANGELES|SEATTLE|CHICAGO|🇺🇸)",
+			filter: "(?i)(?:美国|纽约|旧金山|洛杉矶|西雅图|芝加哥|USA|NEW YORK|SAN FRANCISCO|LOS ANGELES|SEATTLE|CHICAGO|🇺🇸)",
 			icon: "United_States.png"
 		},
 		{
