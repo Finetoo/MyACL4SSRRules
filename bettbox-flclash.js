@@ -187,7 +187,7 @@ var __mihomoBettbox = (function(exports) {
 			"8.8.8.8"
 		],
 		/** 国内加密 DoH（AliDNS + DNSPod，用于节点解析与国内白名单） */
-		CN_DOH: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+		CN_DOH: ["https://doh.pub/dns-query", "https://doh-pure.onedns.net/dns-query"],
 		/**
 		* 国际加密 DoH（IP 格式，直连免 Bootstrap）。
 		* 默认作为全局 nameserver 经代理出站，避免境内运营商截获解析。
