@@ -15,3 +15,5 @@
 或自定义远程配置地址
 
 https://raw.githubusercontent.com/Finetoo/MyACL4SSRRules/master/My_ACL4SSR_Rules.ini
+
+https://raw.githubusercontent.com/Finetoo/MyACL4SSRRules/refs/heads/main/bettbox-flclash.js
