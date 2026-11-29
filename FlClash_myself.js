@@ -26,10 +26,10 @@ const RULE_BASE = 'https://gh-proxy.com/raw.githubusercontent.com/ACL4SSR/ACL4SS
 const ICON_BASE = 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/';
 
 // 各业务和分流规则共用的策略名称。
-const SELECT = '节点选择';
-const MANUAL = '手动切换';
-const AUTO = '自动节点';
-const DIRECT = '全球直连';
+const SELECT = '🚀 节点选择';
+const MANUAL = '🔧 手动切换';
+const AUTO = '♻️ 自动节点';
+const DIRECT = '🎯 全球直连';
 
 // 按 INI 顺序保留地区筛选表达式。原容差为美国 150 ms、其余 50 ms，Mihomo 的 fallback 不读取容差。
 const REGIONS = [
