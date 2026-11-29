@@ -26,18 +26,18 @@ const RULE_BASE = 'https://gh-proxy.com/raw.githubusercontent.com/ACL4SSR/ACL4SS
 const ICON_BASE = 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/';
 
 // 各业务和分流规则共用的策略名称。
-const SELECT = '🚀 节点选择';
-const MANUAL = '🚀 手动切换';
-const AUTO = '♻️ 自动节点';
-const DIRECT = '🎯 全球直连';
+const SELECT = '节点选择';
+const MANUAL = '手动切换';
+const AUTO = '自动节点';
+const DIRECT = '全球直连';
 
 // 按 INI 顺序保留地区筛选表达式。原容差为美国 150 ms、其余 50 ms，Mihomo 的 fallback 不读取容差。
 const REGIONS = [
-  ['🇭🇰 香港节点', '(港|HK|hk|Hong Kong|HongKong|hongkong)', 'Hong_Kong'],
+  ['🇭🇰 香港节点', '(香港|HK|hk|Hong Kong|HongKong|hongkong)', 'Hong_Kong'],
   ['🇯🇵 日本节点', '(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)', 'Japan'],
   ['🇸🇬 狮城节点', '(新加坡|坡|狮城|SG|Singapore)', 'Singapore'],
-  ['🇺🇲 美国节点', '(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|USA|United States)', 'United_States'],
-  ['🇨🇳 台湾节点', '(台|新北|彰化|TW|Taiwan)', 'Taiwan'],
+  ['🇺🇲 美国节点', '(美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|USA|United States)', 'United_States'],
+  ['🇨🇳 台湾节点', '(台湾|新北|彰化|TW|Taiwan)', 'Taiwan'],
 ];
 
 // 地区分组以及末尾的手动组，顺序与 INI 一致。
@@ -53,64 +53,64 @@ const REJECT_FIRST = ['REJECT', 'DIRECT'];
 const SELECTORS = [
   [SELECT, [AUTO, ...REGION_CHOICES, 'DIRECT'], 'Proxy'],
   [MANUAL, '.*', 'Available'],
-  ['📲 电报消息', PROXY_FIRST, 'Telegram'],
-  ['💬 Ai平台', AUTO_FIRST, 'ChatGPT'],
-  ['📹 油管视频', PROXY_FIRST, 'YouTube'],
-  ['📺 TikTok', PROXY_FIRST, 'TikTok'],
-  ['🎵 Spotify', PROXY_FIRST, 'Spotify'],
-  ['🌍 国外媒体', PROXY_FIRST, 'ForeignMedia'],
-  ['🌏 国内媒体', ['DIRECT', SELECT, ...REGION_CHOICES], 'DomesticMedia'],
-  ['📢 谷歌FCM', DIRECT_FIRST, 'Google'],
-  ['📢 谷歌服务', AUTO_FIRST, 'Google'],
-  ['Ⓜ️ 微软Bing', DIRECT_FIRST, 'Microsoft'],
-  ['Ⓜ️ 微软服务', DIRECT_FIRST, 'Microsoft'],
-  ['🍎 苹果服务', DIRECT_FIRST, 'Apple'],
-  ['🎮 游戏平台', DIRECT_FIRST, 'Game'],
+  ['电报消息', PROXY_FIRST, 'Telegram'],
+  ['Ai平台', AUTO_FIRST, 'ChatGPT'],
+  ['油管视频', PROXY_FIRST, 'YouTube'],
+  ['TikTok', PROXY_FIRST, 'TikTok'],
+  ['Spotify', PROXY_FIRST, 'Spotify'],
+  ['国外媒体', PROXY_FIRST, 'ForeignMedia'],
+  ['国内媒体', ['DIRECT', SELECT, ...REGION_CHOICES], 'DomesticMedia'],
+  ['谷歌FCM', DIRECT_FIRST, 'Google'],
+  ['谷歌服务', AUTO_FIRST, 'Google'],
+  ['微软Bing', DIRECT_FIRST, 'Microsoft'],
+  ['微软服务', DIRECT_FIRST, 'Microsoft'],
+  ['苹果服务', DIRECT_FIRST, 'Apple'],
+  ['游戏平台', DIRECT_FIRST, 'Game'],
   [DIRECT, ['DIRECT', SELECT, MANUAL], 'Direct'],
-  ['🐟 漏网之鱼', [SELECT, 'DIRECT', AUTO, ...REGION_CHOICES], 'Final'],
-  ['🛑 广告拦截', REJECT_FIRST, 'Advertising'],
-  ['🍃 应用净化', REJECT_FIRST, 'Filter'],
-  ['🆎 AdBlock', REJECT_FIRST, 'AdBlack'],
-  ['🛡️ 隐私防护', REJECT_FIRST, 'Lock'],
+  ['漏网之鱼', [SELECT, 'DIRECT', AUTO, ...REGION_CHOICES], 'Final'],
+  ['广告拦截', REJECT_FIRST, 'Advertising'],
+  ['应用净化', REJECT_FIRST, 'Filter'],
+  ['AdBlock', REJECT_FIRST, 'AdBlack'],
+  ['隐私防护', REJECT_FIRST, 'Lock'],
 ];
 
 // 按 INI 原顺序匹配分流，使用完整的上游列表地址。以 [] 开头的是内联规则。
 const RULES = [
   [DIRECT, 'LocalAreaNetwork.list'],
   [DIRECT, 'UnBan.list'],
-  ['🛑 广告拦截', 'BanAD.list'],
-  ['🍃 应用净化', 'BanProgramAD.list'],
-  ['🆎 AdBlock', 'BanEasyList.list'],
-  ['🆎 AdBlock', 'BanEasyListChina.list'],
-  ['🛡️ 隐私防护', 'BanEasyPrivacy.list'],
+  ['广告拦截', 'BanAD.list'],
+  ['应用净化', 'BanProgramAD.list'],
+  ['AdBlock', 'BanEasyList.list'],
+  ['AdBlock', 'BanEasyListChina.list'],
+  ['隐私防护', 'BanEasyPrivacy.list'],
   ['🇯🇵 日本节点', '[]DOMAIN-SUFFIX,dmm.co.jp'],
   ['🇯🇵 日本节点', '[]DOMAIN-SUFFIX,mgstage.com'],
   ['🇯🇵 日本节点', '[]DOMAIN-SUFFIX,hnext.jp'],
   ['🇯🇵 日本节点', '[]DOMAIN-SUFFIX,seesaawiki.jp'],
-  ['📢 谷歌FCM', 'Ruleset/GoogleFCM.list'],
+  ['谷歌FCM', 'Ruleset/GoogleFCM.list'],
   [DIRECT, 'GoogleCN.list'],
   [DIRECT, 'Ruleset/SteamCN.list'],
-  ['📹 油管视频', 'Ruleset/YouTube.list'],
-  ['📢 谷歌服务', 'Ruleset/Google.list'],
-  ['Ⓜ️ 微软Bing', 'Bing.list'],
-  ['Ⓜ️ 微软服务', 'Microsoft.list'],
-  ['🍎 苹果服务', 'Apple.list'],
-  ['📲 电报消息', 'Telegram.list'],
-  ['💬 Ai平台', 'Ruleset/AI.list'],
-  ['💬 Ai平台', 'Ruleset/OpenAi.list'],
+  ['油管视频', 'Ruleset/YouTube.list'],
+  ['谷歌服务', 'Ruleset/Google.list'],
+  ['微软Bing', 'Bing.list'],
+  ['微软服务', 'Microsoft.list'],
+  ['苹果服务', 'Apple.list'],
+  ['电报消息', 'Telegram.list'],
+  ['Ai平台', 'Ruleset/AI.list'],
+  ['Ai平台', 'Ruleset/OpenAi.list'],
   [DIRECT, 'Ruleset/GameDownload.list'],
-  ['🎮 游戏平台', 'Ruleset/Epic.list'],
-  ['🎮 游戏平台', 'Ruleset/Origin.list'],
-  ['🎮 游戏平台', 'Ruleset/Sony.list'],
-  ['🎮 游戏平台', 'Ruleset/Steam.list'],
-  ['🎮 游戏平台', 'Ruleset/Nintendo.list'],
-  ['📺 TikTok', 'Ruleset/TikTok.list'],
-  ['🎵 Spotify', 'Ruleset/Spotify.list'],
+  ['游戏平台', 'Ruleset/Epic.list'],
+  ['游戏平台', 'Ruleset/Origin.list'],
+  ['游戏平台', 'Ruleset/Sony.list'],
+  ['游戏平台', 'Ruleset/Steam.list'],
+  ['游戏平台', 'Ruleset/Nintendo.list'],
+  ['TikTok', 'Ruleset/TikTok.list'],
+  ['Spotify', 'Ruleset/Spotify.list'],
   ['🇨🇳 台湾节点', 'Ruleset/Bahamut.list'],
-  // ['📺 哔哩哔哩', 'Ruleset/BilibiliHMT.list'],
-  // ['📺 哔哩哔哩', 'Ruleset/Bilibili.list'],
-  ['🌏 国内媒体', 'ChinaMedia.list'],
-  ['🌍 国外媒体', 'ProxyMedia.list'],
+  // ['哔哩哔哩', 'Ruleset/BilibiliHMT.list'],
+  // ['哔哩哔哩', 'Ruleset/Bilibili.list'],
+  ['国内媒体', 'ChinaMedia.list'],
+  ['国外媒体', 'ProxyMedia.list'],
   [SELECT, 'ProxyGFWlist.list'],
   // [DIRECT, 'ChinaIp.list'],
   [DIRECT, 'ChinaDomain.list'],
@@ -118,7 +118,7 @@ const RULES = [
   [DIRECT, 'Download.list'],
   // [DIRECT, '[]GEOIP,LAN'],
   [DIRECT, '[]GEOIP,CN'],
-  ['🐟 漏网之鱼', '[]FINAL'],
+  ['漏网之鱼', '[]FINAL'],
 ];
 
 /**
