@@ -23,7 +23,7 @@ const EMPTY_POLICY = 'REJECT';
 const RULE_BASE = 'https://gh-proxy.com/raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/';
 
 // 分组图标取自 QureColor.json 清单中的彩色 PNG。
-const ICON_BASE = 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/';
+const ICON_BASE = 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/';
 
 // 各业务和分流规则共用的策略名称。
 const SELECT = '🚀 节点选择';
