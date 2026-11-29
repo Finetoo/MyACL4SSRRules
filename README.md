@@ -16,4 +16,4 @@
 
 https://raw.githubusercontent.com/Finetoo/MyACL4SSRRules/main/My_ACL4SSR_Rules.ini
 
-https://raw.githubusercontent.com/Finetoo/MyACL4SSRRules/main/bettbox-flclash.js
+https://raw.githubusercontent.com/Finetoo/MyACL4SSRRules/main/FlClash_myself.js
