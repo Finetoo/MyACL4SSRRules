@@ -242,7 +242,7 @@ const main = (config) => {
     ...SELECTORS.map(([name, choices, icon]) => Array.isArray(choices)
       ? { name, type: 'select', icon: `${ICON_BASE}${icon}.png`, proxies: choices.slice() }
       : nodeGroup(name, 'select', choices, icon)),
-    nodeGroup(AUTO, 'url-test', '(港|HK|hk|Hong Kong|HongKong|hongkong|新加坡|坡|狮城|SG|Singapore)', 'Auto'),
+    nodeGroup(AUTO, 'url-test', '(港|HK|hk|Hong Kong|HongKong|hongkong)', 'Auto'),
     ...REGIONS.map(([name, filter, icon]) => nodeGroup(name, 'fallback', filter, icon)),
   ];
 
