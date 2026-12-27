@@ -90,8 +90,8 @@ const RULES = [
   ['谷歌FCM', 'Ruleset/GoogleFCM.list'],
   [DIRECT, 'GoogleCN.list'],
   [DIRECT, 'Ruleset/SteamCN.list'],
-  [DIRECT, 'Ruleset/GameDownload.list'],
   [DIRECT, '[]DOMAIN-SUFFIX,steamserver.net'],
+  [DIRECT, '[]DOMAIN-SUFFIX,public-ubiservices.ubi.com'],
   ['油管视频', 'Ruleset/YouTube.list'],
   ['谷歌服务', 'Ruleset/Google.list'],
   ['微软Bing', 'Bing.list'],
@@ -105,6 +105,12 @@ const RULES = [
   ['游戏平台', 'Ruleset/Sony.list'],
   ['游戏平台', 'Ruleset/Steam.list'],
   ['游戏平台', 'Ruleset/Nintendo.list'],
+  
+  ['游戏平台', '[]DOMAIN-SUFFIX,ubi.com'],
+  ['游戏平台', '[]DOMAIN-SUFFIX,ubisoft.com'],
+  ['游戏平台', '[]DOMAIN-SUFFIX,ubisoftconnect.com'],
+  ['游戏平台', '[]DOMAIN-SUFFIX,uplay.com'],
+  
   ['TikTok', 'Ruleset/TikTok.list'],
   ['Spotify', 'Ruleset/Spotify.list'],
   ['🇨🇳 台湾节点', 'Ruleset/Bahamut.list'],
