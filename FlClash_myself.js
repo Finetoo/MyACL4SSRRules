@@ -90,7 +90,7 @@ const RULES = [
   ['谷歌FCM', 'Ruleset/GoogleFCM.list'],
   [DIRECT, 'GoogleCN.list'],
   [DIRECT, 'Ruleset/SteamCN.list'],
-  [DIRECT,  '[]DOMAIN-SUFFIX,steamserver.net'],
+  [DIRECT, 'Ruleset/SteamRegionCheck.list'],
   ['油管视频', 'Ruleset/YouTube.list'],
   ['谷歌服务', 'Ruleset/Google.list'],
   ['微软Bing', 'Bing.list'],
