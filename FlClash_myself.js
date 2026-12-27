@@ -106,7 +106,6 @@ const RULES = [
   ['游戏平台', 'Ruleset/Nintendo.list'],
   ['游戏平台', '[]DOMAIN-SUFFIX,ubisoft.com'],
   ['游戏平台', '[]DOMAIN-SUFFIX,ubisoftconnect.com'],
-  ['游戏平台', '[]DOMAIN-SUFFIX,uplay.com'],
   ['TikTok', 'Ruleset/TikTok.list'],
   ['Spotify', 'Ruleset/Spotify.list'],
   ['🇨🇳 台湾节点', 'Ruleset/Bahamut.list'],
