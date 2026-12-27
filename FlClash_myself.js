@@ -91,6 +91,7 @@ const RULES = [
   [DIRECT, 'GoogleCN.list'],
   [DIRECT, 'Ruleset/SteamCN.list'],
   [DIRECT, '[]DOMAIN-SUFFIX,steamserver.net'],
+  [DIRECT, 'Ruleset/GameDownload.list'],
   ['油管视频', 'Ruleset/YouTube.list'],
   ['谷歌服务', 'Ruleset/Google.list'],
   ['微软Bing', 'Bing.list'],
