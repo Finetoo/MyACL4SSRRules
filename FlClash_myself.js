@@ -91,6 +91,7 @@ const RULES = [
   [DIRECT, 'GoogleCN.list'],
   [DIRECT, 'Ruleset/SteamCN.list'],
   [DIRECT, 'Ruleset/SteamRegionCheck.list'],
+  [DIRECT, '[]DOMAIN,uplaypc-s-ubisoft.cdn.ubionline.com.cn'],
   ['油管视频', 'Ruleset/YouTube.list'],
   ['谷歌服务', 'Ruleset/Google.list'],
   ['微软Bing', 'Bing.list'],
